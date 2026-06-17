@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity Awareness</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f4f7fa;
+}
+
+nav{
+    background:#021b3a;
+    padding:20px;
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    justify-content:flex-end;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+header{
+    height:100vh;
+    background:url("images/hero.jpg");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.overlay{
+    background:rgba(0,0,0,0.65);
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+header h1{
+    font-size:60px;
+    margin-bottom:15px;
+}
+
+header h2{
+    font-size:35px;
+    margin-bottom:20px;
+}
+
+header p{
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+.btn{
+    background:#00bcd4;
+    border:none;
+    padding:14px 24px;
+    margin:8px;
+    color:white;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#0097a7;
+}
+
+section{
+    padding:90px 10%;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#021b3a;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+.problem-image{
+    width:100%;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.result{
+    font-size:22px;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+.threat-buttons{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.threat-image{
+    width:100%;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+iframe{
+    width:100%;
+    height:500px;
+    border:none;
+    border-radius:10px;
+}
+
+footer{
+    background:#021b3a;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<ul>
+<li><a href="#problem">Problem</a></li>
+<li><a href="#password">Password Checker</a></li>
+<li><a href="#threats">Threats</a></li>
+<li><a href="#video">Video</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<header>
+
+<div class="overlay">
+
+<h1>Cybersecurity Awareness</h1>
+
+<h2>Concientización sobre Ciberseguridad</h2>
+
+<p>Protect your digital information and stay safe online.</p>
+
+<a href="#problem">
+<button class="btn">Learn More</button>
+</a>
+
+<a href="#password">
+<button class="btn">Check Password</button>
+</a>
+
+</div>
+
+</header>
+
+<section id="problem">
+
+<h2>Cybersecurity Problem</h2>
+
+<div class="card">
+
+<img src="images/phishing.jpg" class="problem-image">
+
+<p>
+Cybercrime is increasing every year. Many users become victims of phishing,
+malware and ransomware because they use weak passwords or do not recognize
+online threats. Learning basic cybersecurity practices helps protect personal
+information and prevent cyberattacks.
+</p>
+
+</div>
+
+</section>
+
+<section id="password">
+
+<h2>Password Security Checker</h2>
+
+<div class="card">
+
+<input
+type="password"
+id="passwordInput"
+placeholder="Enter your password">
+
+<button
+class="btn"
+onclick="checkPassword()">
+
+Check Password
+
+</button>
+
+<div
+id="passwordResult"
+class="result">
+
+</div>
+
+</div>
+
+</section>
+
+<section id="threats">
+
+<h2>Common Cyber Threats</h2>
+
+<div class="threat-buttons">
+
+<button
+class="btn"
+onclick="showThreat('phishing')">
+
+Phishing
+
+</button>
+
+<button
+class="btn"
+onclick="showThreat('malware')">
+
+Malware
+
+</button>
+
+<button
+class="btn"
+onclick="showThreat('ransomware')">
+
+Ransomware
+
+</button>
+
+</div>
+
+<div class="card">
+
+<img
+id="threatImage"
+src="images/phishing.jpg"
+class="threat-image">
+
+<p id="threatInfo">
+
+Press a button to learn about cyber threats.
+
+</p>
+
+</div>
+
+</section>
+
+<section id="video">
+
+<h2>Educational Video</h2>
+
+<div class="card">
+
+<iframe
+src="https://www.youtube.com/embed/inWWhr5tnEA"
+allowfullscreen>
+</iframe>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2>Contact Form</h2>
+
+<div class="card">
+
+<input
+type="text"
+id="name"
+placeholder="Name">
+
+<input
+type="email"
+id="email"
+placeholder="Email">
+
+<textarea
+id="message"
+rows="5"
+placeholder="Write your message">
+</textarea>
+
+<button
+class="btn"
+onclick="sendForm()">
+
+Send
+
+</button>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+Developed by Jose Miguel Mora Meneses
+</p>
+
+<p>
+Final Exam - HTML5 CSS3 JavaScript
+</p>
+
+</footer>
+
+<script>
+
+function checkPassword(){
+
+    let password =
+    document.getElementById("passwordInput").value;
+
+    let result = "";
+
+    if(password.length < 8){
+
+        result = "Weak Password";
+
+    }
+    else if(password.length < 12){
+
+        result = "Medium Password";
+
+    }
+    else{
+
+        result = "Strong Password";
+
+    }
+
+    document.getElementById("passwordResult").innerHTML =
+    result;
+}
+
+function showThreat(type){
+
+    let text = "";
+
+    switch(type){
+
+        case "phishing":
+
+            text =
+            "Phishing tricks users into revealing passwords and personal information.";
+
+            document.getElementById("threatImage").src =
+            "images/phishing.jpg";
+
+            break;
+
+        case "malware":
+
+            text =
+            "Malware is malicious software designed to damage systems or steal information.";
+
+            document.getElementById("threatImage").src =
+            "images/malware.jpg";
+
+            break;
+
+        case "ransomware":
+
+            text =
+            "Ransomware blocks files and demands payment to restore access.";
+
+            document.getElementById("threatImage").src =
+            "images/ransomware.jpg";
+
+            break;
+    }
+
+    document.getElementById("threatInfo").innerHTML =
+    text;
+}
+
+function sendForm(){
+
+    let name =
+    document.getElementById("name").value;
+
+    let email =
+    document.getElementById("email").value;
+
+    let message =
+    document.getElementById("message").value;
+
+    if(name == "" || email == "" || message == ""){
+
+        alert("Please complete all fields.");
+
+        return;
+    }
+
+    alert("Message sent successfully.");
+}
+
+</script>
+
+</body>
+</html>
